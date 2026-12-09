@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+<!-- Buy stocks -->
+{% block content %}
+  <h2>Buy Stock</h2>
+  <form method="POST">
+    <div class="form-group">
+      <!-- Asks for symbol and quantity to buy-->
+      <label for="symbol">Stock Symbol:</label>
+      <input type="text" class="form-control" id="symbol" name="symbol" required>
+    </div>
+    <div class="form-group">
+      <label for="quantity">Quantity:</label>
+      <input type="number" class="form-control" id="quantity" name="quantity" min="1" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Buy</button>
+  </form>
+{% endblock %}

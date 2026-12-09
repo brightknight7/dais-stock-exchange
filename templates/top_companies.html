@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+<!-- Top 50 companies for user reference-->
+{% block content %}
+  <h2>Top 50 Companies</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <!-- Main headings -->
+        <th>Company Name</th>
+        <th>Stock Symbol</th>
+        <th>Current Value ($)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for company in companies %}
+        <tr>
+          <td>{{ company[0] }}</td>
+          <td>{{ company[1] }}</td>
+          <td>{{ company[2] | round(2) if company[2] is not none else 'N/A' }}</td> <!-- Current value per share -->
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  
+  <div class="mt-4">
+    <a href="https://www.nasdaq.com/market-activity/stocks/screener" target="_blank" class="btn btn-link">Explore More Companies</a>
+  </div>
+{% endblock %}

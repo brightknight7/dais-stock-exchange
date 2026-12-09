@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+<!-- All the information of the user's portfolio-->
+{% block content %}
+  <h2>Your Portfolio</h2>
+  <br>
+  <h4>Cash Balance: ${{ cash }}</h4>
+  <br>
+  {% if stock_data %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Stock Symbol</th>
+          <th>Quantity</th>
+          <th>Current Value ($)</th>
+          <th>Total Value ($)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for stock in stock_data %}
+          <tr>
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.quantity }}</td>
+            <td>{{ stock.current_value | round(2) }}</td>  <!-- Current value per share rounded to 2dp -->
+            <td>{{ stock.total_value | round(2) }}</td>    <!-- Total value of shares rounded to 2dp -->
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <!-- If you have no stocks, display a message -->
+  {% else %}
+    <p>You have no stocks in your portfolio.</p>
+  {% endif %}
+  <h4>Net Worth: ${{ net_worth }}</h4>  <!-- Display Net Worth -->
+{% endblock %}

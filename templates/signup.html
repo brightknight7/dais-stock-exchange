@@ -1,0 +1,19 @@
+<!-- Sign up  if no account exists-->
+{% extends "base.html" %}
+{% block content %}
+  <h2>Sign Up</h2>
+  <form method="POST">
+    <!-- Asks for username and password-->
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" class="form-control" id="username" name="username" required>
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Sign Up</button>
+  </form>
+  <!-- If account already exists suggests login-->
+  <p>Already have an account? <a href="{{ url_for('login') }}">Log in here</a>.</p>
+{% endblock %}

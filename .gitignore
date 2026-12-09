@@ -1,0 +1,17 @@
+# Local database with user accounts
+instance/
+*.db
+
+# Logs
+nohup.out
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Environment
+.env
